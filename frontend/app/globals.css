@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: rgb(var(--background));
+  --color-foreground: rgb(var(--foreground));
+  --color-surface: rgb(var(--surface));
+  --color-border: rgb(var(--border));
+  --color-muted: rgb(var(--muted));
+  
+  --font-sans: 'Outfit', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Fira Code', 'JetBrains Mono', monospace;
+}
+
+:root {
+  --background: 255 255 255;
+  --foreground: 0 0 0;
+  --surface: 249 249 249;
+  --border: 229 229 229;
+  --muted: 115 115 115;
+}
+
+.dark {
+  --background: 0 0 0;
+  --foreground: 255 255 255;
+  --surface: 17 17 17;
+  --border: 38 38 38;
+  --muted: 163 163 163;
+}
+
+body {
+  color: rgb(var(--foreground));
+  background: rgb(var(--background));
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Global Focus Styles */
+*:focus {
+  outline: none;
+}
+
+*:focus-visible {
+  outline: 2px solid rgb(var(--foreground));
+  outline-offset: 2px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--border));
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--muted));
+}
+
+/* Monochrome Utility Classes */
+.glass {
+  background: rgb(var(--surface));
+  border: 1px solid rgb(var(--border));
+}
+
+.card-hover {
+  transition: all 0.2s ease;
+  border: 1px solid rgb(var(--border));
+}
+
+.card-hover:hover {
+  border-color: rgb(var(--foreground));
+  background: rgb(var(--surface));
+}
+
+.btn-primary {
+  @apply relative px-6 py-3 font-bold transition-all duration-200;
+  background: rgb(var(--foreground));
+  color: rgb(var(--background));
+  border: 1px solid rgb(var(--foreground));
+}
+
+.btn-primary:hover {
+  background: rgb(var(--background));
+  color: rgb(var(--foreground));
+}
+
+.btn-secondary {
+  @apply px-6 py-3 font-bold border transition-all duration-200;
+  border-color: rgb(var(--border));
+  background: rgb(var(--background));
+  color: rgb(var(--foreground));
+}
+
+.btn-secondary:hover {
+  border-color: rgb(var(--foreground));
+  background: rgb(var(--surface));
+}
+
+/* Transitions for theme switching */
+div, section, aside, header, main, nav, button, input, span, p, h1, h2, h3, h4, h5, h6 {
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+}
+
+/* Markdown Content Styling */
+.prose {
+  color: rgb(var(--foreground));
+}
+
+.prose h1, .prose h2, .prose h3 {
+  color: rgb(var(--foreground));
+  font-weight: 800;
+}
+
+.prose code {
+  background: rgb(var(--surface));
+  padding: 0.2rem 0.4rem;
+  border: 1px solid rgb(var(--border));
+  color: rgb(var(--foreground));
+  font-family: var(--font-mono);
+}
